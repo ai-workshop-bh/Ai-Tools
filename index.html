@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>خريطة أدوات الذكاء الاصطناعي الشاملة</title>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 5px solid #667eea;
+        }
+        
+        .main-title {
+            font-size: 56px;
+            font-weight: 900;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .category-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 8px solid;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+        
+        .category-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 32px;
+        }
+        
+        .tools-list {
+            margin-bottom: 20px;
+        }
+        
+        .tool-item {
+            margin-bottom: 18px;
+        }
+        
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .tool-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .tool-country {
+            font-size: 14px;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .tool-percentage {
+            font-size: 20px;
+            font-weight: 800;
+            margin-right: 10px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s ease-out;
+        }
+        
+        .usage-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+        }
+        
+        .usage-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        
+        .usage-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #546e7a;
+        }
+        
+        /* Category-specific colors */
+        .cat-1 { border-top-color: #3498db; }
+        .cat-1 .category-title { color: #3498db; border-bottom-color: #3498db; }
+        .cat-1 .progress-fill { background: linear-gradient(90deg, #3498db 0%, #2980b9 100%); }
+        .cat-1 .tool-percentage { color: #3498db; }
+        
+        .cat-2 { border-top-color: #2ecc71; }
+        .cat-2 .category-title { color: #2ecc71; border-bottom-color: #2ecc71; }
+        .cat-2 .progress-fill { background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%); }
+        .cat-2 .tool-percentage { color: #2ecc71; }
+        
+        .cat-3 { border-top-color: #f39c12; }
+        .cat-3 .category-title { color: #f39c12; border-bottom-color: #f39c12; }
+        .cat-3 .progress-fill { background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%); }
+        .cat-3 .tool-percentage { color: #f39c12; }
+        
+        .cat-4 { border-top-color: #e74c3c; }
+        .cat-4 .category-title { color: #e74c3c; border-bottom-color: #e74c3c; }
+        .cat-4 .progress-fill { background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%); }
+        .cat-4 .tool-percentage { color: #e74c3c; }
+        
+        .cat-5 { border-top-color: #9b59b6; }
+        .cat-5 .category-title { color: #9b59b6; border-bottom-color: #9b59b6; }
+        .cat-5 .progress-fill { background: linear-gradient(90deg, #9b59b6 0%, #8e44ad 100%); }
+        .cat-5 .tool-percentage { color: #9b59b6; }
+        
+        .cat-6 { border-top-color: #1abc9c; }
+        .cat-6 .category-title { color: #1abc9c; border-bottom-color: #1abc9c; }
+        .cat-6 .progress-fill { background: linear-gradient(90deg, #1abc9c 0%, #16a085 100%); }
+        .cat-6 .tool-percentage { color: #1abc9c; }
+        
+        .cat-7 { border-top-color: #e91e63; }
+        .cat-7 .category-title { color: #e91e63; border-bottom-color: #e91e63; }
+        .cat-7 .progress-fill { background: linear-gradient(90deg, #e91e63 0%, #c2185b 100%); }
+        .cat-7 .tool-percentage { color: #e91e63; }
+        
+        .cat-8 { border-top-color: #34495e; }
+        .cat-8 .category-title { color: #34495e; border-bottom-color: #34495e; }
+        .cat-8 .progress-fill { background: linear-gradient(90deg, #34495e 0%, #2c3e50 100%); }
+        .cat-8 .tool-percentage { color: #34495e; }
+        
+        .cat-9 { border-top-color: #ff9800; }
+        .cat-9 .category-title { color: #ff9800; border-bottom-color: #ff9800; }
+        .cat-9 .progress-fill { background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%); }
+        .cat-9 .tool-percentage { color: #ff9800; }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px solid #ecf0f1;
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 1400px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-title {
+                font-size: 40px;
+            }
+            
+            .container {
+                padding: 30px;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1 class="main-title">🤖 خريطة أدوات الذكاء الاصطناعي الشاملة</h1>
+<p class="subtitle">دليل شامل لأهم 9 فئات من أدوات الذكاء الاصطناعي وحصصها السوقية واستخداماتها</p>
+</div>
+<div class="grid">
+<!-- Category 1: Chatbots -->
+<div class="category-card cat-1">
+<h2 class="category-title">
+<span class="icon">💬</span>
+                    أدوات المحادثة وتوليد الأفكار<br/>(Chatbots &amp; Ideation)
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">ChatGPT</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">79%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 79%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Perplexity</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">8%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 8%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Microsoft Copilot</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">3%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 3%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Google Gemini</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">7%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 7%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Claude</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">3%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 3%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">DeepSeek</span>
+<span class="tool-country">(الصين)</span>
+</div>
+<span class="tool-percentage">أقل من 1%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 1%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">اقتراح أفكار، كتابة محتوى، صياغة محاضرات، تلخيص، شرح مفاهيم.</p>
+</div>
+</div>
+<!-- Category 2: Image Editing -->
+<div class="category-card cat-2">
+<h2 class="category-title">
+<span class="icon">🎨</span>
+                    إنشاء وتحرير الصور بالذكاء الاصطناعي
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Canva</span>
+<span class="tool-country">(أستراليا)</span>
+</div>
+<span class="tool-percentage">55%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 55%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Gamma AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">18%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 18%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Leonardo AI</span>
+<span class="tool-country">(إيطاليا)</span>
+</div>
+<span class="tool-percentage">10%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 10%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Midjourney</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">8%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 8%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Runway</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">6%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 6%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Jasper Art</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">3%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 3%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">قص وتعديل الصور، تصميم عروض تقديمية، صناعة منشورات، إنتاج وسائط بصرية بجودة عالية بدون خبرة تقنية.</p>
+</div>
+</div>
+<!-- Category 3: AI Coding Tools -->
+<div class="category-card cat-3">
+<h2 class="category-title">
+<span class="icon">💻</span>
+                    أدوات البرمجة وكتابة الكود بالذكاء الاصطناعي
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">ChatGPT</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">82%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 82%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">GitHub Copilot</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">68%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 68%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Google Gemini</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">47%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 47%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Claude Code</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">41%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 41%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Cursor</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">18%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 18%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">JetBrains AI / Junie</span>
+<span class="tool-country">(التشيك)</span>
+</div>
+<span class="tool-percentage">11%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 11%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Windsurf</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">5%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 5%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">كتابة الأكواد، شرح الأخطاء، اقتراح حلول برمجية، توليد دوال ومكونات، مراجعة الكود، كتابة التوثيق، تحويل الأفكار إلى تطبيقات أو صفحات جاهزة.</p>
+</div>
+</div>
+<!-- Category 4: Presentation Automation -->
+<div class="category-card cat-4">
+<h2 class="category-title">
+<span class="icon">📊</span>
+                    أتمتة وإنشاء العروض التقديمية
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Gamma AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">45%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 45%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Beautiful.ai</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">22%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 22%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Tome</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">8%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 8%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Canva</span>
+<span class="tool-country">(أستراليا)</span>
+</div>
+<span class="tool-percentage">25%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">إنشاء وتخطيط عروض تقديمية تفاعلية، تصميم شرائح تلقائياً من النص أو الأفكار، تخصيص الألوان والصور بسهولة.</p>
+</div>
+</div>
+<!-- Category 5: Audio/Video Editing -->
+<div class="category-card cat-5">
+<h2 class="category-title">
+<span class="icon">🎙️</span>
+                    تحرير وتلخيص الصوتيات والفيديو
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Descript</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">28%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 28%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Adobe Podcast</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">30%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 30%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Runway</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">18%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 18%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Riverside</span>
+<span class="tool-country">(الكيان الصهيوني)</span>
+</div>
+<span class="tool-percentage">14%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 14%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Cleanvoice</span>
+<span class="tool-country">(دول متعددة/أوروبا)</span>
+</div>
+<span class="tool-percentage">10%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 10%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">تسجيل وتحرير الصوت والفيديو، إلغاء الضوضاء، تفريغ المقاطع، إنتاج بودكاست بجودة عالية.</p>
+</div>
+</div>
+<!-- Category 6: Data Analysis -->
+<div class="category-card cat-6">
+<h2 class="category-title">
+<span class="icon">📈</span>
+                    تحليل وتصور البيانات الذكية
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Tableau</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">35%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 35%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Power BI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">45%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 45%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Qlik Sense</span>
+<span class="tool-country">(السويد)</span>
+</div>
+<span class="tool-percentage">10%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 10%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Google Data Studio</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">10%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 10%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">تحليل البيانات، تحويل جداول إلى رسوم بيانية، مراقبة مؤشرات الأداء، بناء تقارير تفاعلية.</p>
+</div>
+</div>
+<!-- Category 7: Text Summarization -->
+<div class="category-card cat-7">
+<h2 class="category-title">
+<span class="icon">✍️</span>
+                    التعليق التلقائي والتلخيص الذكي للنصوص
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">QuillBot</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">42%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 42%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Grammarly</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">40%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 40%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Wordtune</span>
+<span class="tool-country">(الكيان الصهيوني)</span>
+</div>
+<span class="tool-percentage">8%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 8%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Slick Write</span>
+<span class="tool-country">(المملكة المتحدة)</span>
+</div>
+<span class="tool-percentage">5%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 5%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Paraphraser</span>
+<span class="tool-country">(باكستان)</span>
+</div>
+<span class="tool-percentage">5%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 5%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">إعادة صياغة النصوص، تلخيص المحتوى، تدقيق لغوي، تحسين أسلوب الكتابة تلقائياً.</p>
+</div>
+</div>
+<!-- Category 8: Text Analysis APIs -->
+<div class="category-card cat-8">
+<h2 class="category-title">
+<span class="icon">🔍</span>
+                    تحليل النصوص والمحادثات التلقائية
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">GPT-4 API</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">55%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 55%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Google Vertex AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">20%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 20%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Anthropic Claude</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">17%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 17%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">IBM Watson NLU</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">4%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 4%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Baidu ERNIE</span>
+<span class="tool-country">(الصين)</span>
+</div>
+<span class="tool-percentage">4%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 4%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">تحليل النصوص، استخراج المعلومات، تصنيف المحادثات، كشف المشاعر، بناء حلول مخصصة للشركات.</p>
+</div>
+</div>
+<!-- Category 9: Project Management -->
+<div class="category-card cat-9">
+<h2 class="category-title">
+<span class="icon">📋</span>
+                    إدارة المشاريع الذكية وأتمتة الأعمال
+                </h2>
+<div class="tools-list">
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Notion AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">34%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 34%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">ClickUp AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">30%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 30%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">monday.com</span>
+<span class="tool-country">(الكيان الصهيوني)</span>
+</div>
+<span class="tool-percentage">21%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 21%;"></div>
+</div>
+</div>
+<div class="tool-item">
+<div class="tool-header">
+<div>
+<span class="tool-name">Asana AI</span>
+<span class="tool-country">(الولايات المتحدة)</span>
+</div>
+<span class="tool-percentage">15%</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 15%;"></div>
+</div>
+</div>
+</div>
+<div class="usage-section">
+<h3 class="usage-title">الاستخدام:</h3>
+<p class="usage-text">تنظيم المشاريع، إدارة المهام والفرق، تتبع الإنجاز آلياً، وضع خطط وتذكيرات ذكية.</p>
+</div>
+</div>
+</div>
+<div class="footer">
+<p>ملاحظة: النسب المئوية تمثل مؤشرات استخدام/انتشار تقريبية وليست أرقام اشتراكات رسمية، وتم تحديثها وفق أحدث البيانات العامة المتاحة حتى يونيو 2026.</p>
+<p style="margin-top: 10px;">© 2026 - خريطة أدوات الذكاء الاصطناعي الشاملة</p>
+</div>
+</div>
+</body>
+</html>
